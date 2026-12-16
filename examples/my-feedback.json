@@ -1,0 +1,14 @@
+{
+  "name": "Sara",
+  "tried": "Opened the app and made a repository name",
+  "worked": "The hidden-space warning was clear",
+  "confused": "Did not know whether to turn Private off",
+  "wish": "A picture for every step",
+  "rating": 4,
+  "quotePermission": true,
+  "planDone": [
+    "d1",
+    "d2",
+    "d3"
+  ]
+}

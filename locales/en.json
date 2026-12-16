@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "code": "en",
+    "dir": "ltr",
+    "name": "English",
+    "reviewed": true,
+    "safetyReviewed": true
+  },
+  "ui": {
+    "title": "My First Human",
+    "subtitle": "First a human, then a number. Find your first real user, first Issue, and first honest feedback; no spam, no fake numbers.",
+    "heroNote": "Stars and numbers come later. First, one real person opens your app, gets stuck, and honestly says where.",
+    "planTitle": "The 7-day plan",
+    "planSub": "One small step a day. Tick it off and keep your progress in a file.",
+    "progress": "Progress",
+    "day": "Day",
+    "done": "Done",
+    "scriptsTitle": "Honest invitation scripts",
+    "scriptsSub": "Fill in your details, pick a script, copy it, and send it only to someone it truly helps.",
+    "fYourName": "Your name",
+    "phYourName": "e.g. Touraj",
+    "fProject": "App name",
+    "phProject": "e.g. Before GitHub Mistake",
+    "fLink": "App or repository link",
+    "phLink": "https://…",
+    "fProblem": "What problem does it solve?",
+    "phProblem": "e.g. it stops beginners making GitHub mistakes",
+    "generate": "Build the script",
+    "copy": "Copy",
+    "copied": "Copied ✅",
+    "rulesTitle": "Anti-spam rules",
+    "feedbackTitle": "First-human feedback form",
+    "feedbackSub": "Ask your user to fill this in, or write it yourself after talking. It also builds a picture card and Issue text.",
+    "fbName": "User name (optional)",
+    "fbTried": "What did they try?",
+    "fbWorked": "What was good?",
+    "fbConfused": "Where did they get stuck or confused?",
+    "fbWish": "What do they wish for?",
+    "fbRating": "Overall rating (1 to 5)",
+    "fbQuote": "They allow publishing their words with their name",
+    "makeCard": "Build the feedback card",
+    "downloadCard": "Download PNG card",
+    "copyFeedback": "Copy feedback text",
+    "downloadFeedback": "Download feedback file",
+    "importFeedback": "Import feedback file",
+    "issueTitle": "GitHub Issue text",
+    "makeIssue": "Build Issue text",
+    "copyIssue": "Copy Issue text",
+    "quizTitle": "Short quiz",
+    "packTitle": "Build your own language pack 🌍",
+    "packSub": "Download → translate → import; effortless.",
+    "downloadFa": "Download Persian pack",
+    "downloadEn": "Download English pack",
+    "downloadTemplate": "Download blank template",
+    "importPack": "Import language pack",
+    "exportPack": "Export current pack",
+    "packOk": "Pack applied ✅",
+    "packBad": "Pack rejected: ",
+    "footer": "Built with honesty; first a human, then a number. MIT license.",
+    "ratingWord": "Rating",
+    "unknownName": "A real human",
+    "feedbackHead": "First-human feedback",
+    "triedWord": "Tried",
+    "workedWord": "Was good",
+    "confusedWord": "Got stuck",
+    "wishWord": "Wish",
+    "quoteYes": "Quote permission: yes",
+    "quoteNo": "Quote permission: no"
+  },
+  "safety": {
+    "privacy": "No tracking, cookies, or automatic upload; your writing stays on your own device.",
+    "secrets": "Passwords, keys, and verification codes are never written in the feedback form or invitation scripts.",
+    "noSpam": "Invite only someone it truly helps; group and repeated messages are spam, even with good intent.",
+    "honestClaim": "We never edit real feedback; a user's words are published only with their permission, unchanged.",
+    "review": "Safety sentences are translated only after second-person review; until then they stay English."
+  },
+  "plan": [
+    {
+      "id": "d1",
+      "icon": "🌱",
+      "title": "Choose one human",
+      "task": "Write the name of one real person who has this problem; not \"everyone\", just one person."
+    },
+    {
+      "id": "d2",
+      "icon": "🔍",
+      "title": "Find where they are",
+      "task": "See where they talk: a group, a forum, work, or a mutual friend. Listen first, invite later."
+    },
+    {
+      "id": "d3",
+      "icon": "✉️",
+      "title": "Send an honest invitation",
+      "task": "Use this app's ready script, short and clear; once, with no pressure."
+    },
+    {
+      "id": "d4",
+      "icon": "👀",
+      "title": "Sit beside them",
+      "task": "While they try it, watch quietly; do not help, just note where they get stuck."
+    },
+    {
+      "id": "d5",
+      "icon": "📝",
+      "title": "Record the feedback",
+      "task": "Fill in the feedback form and, with permission, keep their real words."
+    },
+    {
+      "id": "d6",
+      "icon": "🛠️",
+      "title": "Fix one thing",
+      "task": "Pick the biggest stuck point and fix only that; then show the same human again."
+    },
+    {
+      "id": "d7",
+      "icon": "🎁",
+      "title": "Thank and invite the second",
+      "task": "Thank your first human and ask: \"Do you know one more person with this problem?\""
+    }
+  ],
+  "scripts": [
+    {
+      "id": "friend",
+      "title": "Message to a friend",
+      "body": "Hi! I'm {yourName}. I built a small app called \"{project}\" that {problem}. I want one real human to try it first, not numbers and stars. If you have five minutes, open it and honestly tell me where you got stuck; that is worth more to me than a thousand stars. Link: {link} — if it is not for you, no problem at all, and I won't message again."
+    },
+    {
+      "id": "community",
+      "title": "Community post",
+      "body": "Hello everyone. I'm {yourName} and I built \"{project}\" so that {problem}. I'm looking for my first real user: someone to try it and honestly say what was confusing. Negative feedback is a gift too. Link: {link}"
+    },
+    {
+      "id": "issue",
+      "title": "Invite an Issue",
+      "body": "Hi! \"{project}\" is newly released and I'm looking for my first real feedback. If you tried it and got stuck somewhere, please open an Issue on GitHub and write what you expected and what happened. Every real Issue makes the app better. Link: {link}"
+    },
+    {
+      "id": "thanks",
+      "title": "Thank your first human",
+      "body": "Thank you for being the first human of \"{project}\". I read your feedback and I'm fixing the biggest stuck point. If you know one more person with this problem, I'd be glad of an introduction; if not, your company alone was enough and valuable. — {yourName}"
+    }
+  ],
+  "rules": [
+    "Send only to someone who truly has this problem.",
+    "Invite once; no answer means no.",
+    "Say honestly that the app is new and may have rough edges.",
+    "Receive negative feedback with thanks, not defense.",
+    "Publish a user's words only with their permission."
+  ],
+  "quiz": [
+    {
+      "q": "What is the first goal after release?",
+      "options": [
+        "A thousand stars",
+        "One real human who tries it",
+        "Advertising in every group"
+      ],
+      "correct": 1,
+      "why": "First a human, then a number; one real feedback beats a thousand fake numbers."
+    },
+    {
+      "q": "What is an honest invitation?",
+      "options": [
+        "Messaging all your contacts",
+        "Inviting one relevant person, once, with no pressure",
+        "Reminding every day"
+      ],
+      "correct": 1,
+      "why": "Spam with good intent is still spam."
+    },
+    {
+      "q": "Your user gets stuck while trying it; what do you do?",
+      "options": [
+        "Help at once so the stuck point stays hidden",
+        "Watch quietly and take notes",
+        "Say the mistake is theirs"
+      ],
+      "correct": 1,
+      "why": "Where the user gets stuck is the map for fixing the app."
+    },
+    {
+      "q": "When do you publish a user's words?",
+      "options": [
+        "Whenever I like",
+        "Only with their permission, unchanged",
+        "With a little editing to make it prettier"
+      ],
+      "correct": 1,
+      "why": "Honesty means real words with real permission."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "code": "xx",
+    "name": "Your language",
+    "dir": "ltr",
+    "reviewed": false,
+    "safetyReviewed": false
+  },
+  "ui": {
+    "title": "",
+    "subtitle": "",
+    "heroNote": "",
+    "planTitle": "",
+    "planSub": "",
+    "progress": "",
+    "day": "",
+    "done": "",
+    "scriptsTitle": "",
+    "scriptsSub": "",
+    "fYourName": "",
+    "phYourName": "",
+    "fProject": "",
+    "phProject": "",
+    "fLink": "",
+    "phLink": "",
+    "fProblem": "",
+    "phProblem": "",
+    "generate": "",
+    "copy": "",
+    "copied": "",
+    "rulesTitle": "",
+    "feedbackTitle": "",
+    "feedbackSub": "",
+    "fbName": "",
+    "fbTried": "",
+    "fbWorked": "",
+    "fbConfused": "",
+    "fbWish": "",
+    "fbRating": "",
+    "fbQuote": "",
+    "makeCard": "",
+    "downloadCard": "",
+    "copyFeedback": "",
+    "downloadFeedback": "",
+    "importFeedback": "",
+    "issueTitle": "",
+    "makeIssue": "",
+    "copyIssue": "",
+    "quizTitle": "",
+    "packTitle": "",
+    "packSub": "",
+    "downloadFa": "",
+    "downloadEn": "",
+    "downloadTemplate": "",
+    "importPack": "",
+    "exportPack": "",
+    "packOk": "",
+    "packBad": "",
+    "footer": "",
+    "ratingWord": "",
+    "unknownName": "",
+    "feedbackHead": "",
+    "triedWord": "",
+    "workedWord": "",
+    "confusedWord": "",
+    "wishWord": "",
+    "quoteYes": "",
+    "quoteNo": ""
+  },
+  "safety": {
+    "privacy": "",
+    "secrets": "",
+    "noSpam": "",
+    "honestClaim": "",
+    "review": ""
+  },
+  "plan": [
+    {
+      "id": "d1",
+      "icon": "🌱",
+      "title": "",
+      "task": ""
+    },
+    {
+      "id": "d2",
+      "icon": "🔍",
+      "title": "",
+      "task": ""
+    },
+    {
+      "id": "d3",
+      "icon": "✉️",
+      "title": "",
+      "task": ""
+    },
+    {
+      "id": "d4",
+      "icon": "👀",
+      "title": "",
+      "task": ""
+    },
+    {
+      "id": "d5",
+      "icon": "📝",
+      "title": "",
+      "task": ""
+    },
+    {
+      "id": "d6",
+      "icon": "🛠️",
+      "title": "",
+      "task": ""
+    },
+    {
+      "id": "d7",
+      "icon": "🎁",
+      "title": "",
+      "task": ""
+    }
+  ],
+  "scripts": [
+    {
+      "id": "friend",
+      "title": "",
+      "body": ""
+    },
+    {
+      "id": "community",
+      "title": "",
+      "body": ""
+    },
+    {
+      "id": "issue",
+      "title": "",
+      "body": ""
+    },
+    {
+      "id": "thanks",
+      "title": "",
+      "body": ""
+    }
+  ],
+  "rules": [
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "quiz": [
+    {
+      "q": "",
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "correct": 1,
+      "why": ""
+    },
+    {
+      "q": "",
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "correct": 1,
+      "why": ""
+    },
+    {
+      "q": "",
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "correct": 1,
+      "why": ""
+    },
+    {
+      "q": "",
+      "options": [
+        "",
+        "",
+        ""
+      ],
+      "correct": 1,
+      "why": ""
+    }
+  ]
+}

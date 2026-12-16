@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اولین انسان من — My First Human</title>
+<style>
+  :root{--bg:#fff8f0;--card:#fff;--ink:#2b2118;--muted:#7a6a5c;--accent:#e2703a;--accent2:#2e7d5b;--line:#f0ddc9}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  header{padding:2rem 1rem 1rem;text-align:center}
+  h1{margin:.2rem 0;font-size:2.2rem} .sub{color:var(--muted);max-width:42rem;margin:.5rem auto}
+  .hero{font-size:3rem} .note{background:#fff1de;border:1px solid var(--line);border-radius:1rem;padding:.8rem 1rem;max-width:42rem;margin:1rem auto}
+  main{max-width:56rem;margin:0 auto;padding:0 1rem 3rem}
+  section{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem;margin:1.2rem 0;box-shadow:0 2px 10px rgba(180,120,60,.08)}
+  h2{margin-top:0} .muted{color:var(--muted)}
+  .langbar{text-align:center} .langbar button{margin:.2rem}
+  button{background:var(--accent);color:#fff;border:0;border-radius:.7rem;padding:.55rem 1.1rem;font-size:1rem;cursor:pointer;margin:.25rem}
+  button.secondary{background:var(--accent2)} button.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+  button.active{background:var(--accent2)}
+  label{display:block;margin:.7rem 0 .2rem;font-weight:600}
+  input[type=text],textarea,select{width:100%;padding:.6rem;border:1.5px solid var(--line);border-radius:.7rem;font:inherit;background:#fffdf9}
+  textarea{min-height:6rem}
+  .day{display:flex;gap:.8rem;align-items:flex-start;border:1px solid var(--line);border-radius:1rem;padding:.8rem;margin:.6rem 0}
+  .day .icon{font-size:1.6rem} .day.done{background:#eef7f1;border-color:#bfe3cf}
+  .bar{height:1rem;background:#f3e4d2;border-radius:1rem;overflow:hidden}
+  .bar>div{height:100%;background:var(--accent2);width:0;transition:width .4s}
+  .quiz-q{border:1px solid var(--line);border-radius:1rem;padding:.8rem;margin:.6rem 0}
+  .quiz-q button{display:block;width:100%;text-align:start;background:#fff7ec;color:var(--ink);border:1.5px solid var(--line)}
+  .quiz-q button.right{background:#dff2e4;border-color:var(--accent2)}
+  .quiz-q button.wrong{background:#fde3e3;border-color:#d66}
+  canvas{max-width:100%;border-radius:1rem;border:1px solid var(--line);display:none;margin-top:1rem}
+  .safety li{margin:.3rem 0} footer{text-align:center;color:var(--muted);padding:1rem}
+  .row{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="langbar">
+    <button id="langFa" class="ghost">فارسی</button>
+    <button id="langEn" class="ghost">English</button>
+  </div>
+  <div class="hero">🧑‍🤝‍🧑</div>
+  <h1 data-ui="title"></h1>
+  <p class="sub" data-ui="subtitle"></p>
+  <div class="note" data-ui="heroNote"></div>
+</header>
+<main>
+  <section>
+    <h2 data-ui="planTitle"></h2>
+    <p class="muted" data-ui="planSub"></p>
+    <p><span data-ui="progress"></span>: <b id="progressText">0/7</b></p>
+    <div class="bar"><div id="progressBar"></div></div>
+    <div id="planList"></div>
+  </section>
+
+  <section>
+    <h2 data-ui="scriptsTitle"></h2>
+    <p class="muted" data-ui="scriptsSub"></p>
+    <label data-ui="fYourName"></label><input type="text" id="yourName">
+    <label data-ui="fProject"></label><input type="text" id="project">
+    <label data-ui="fLink"></label><input type="text" id="link" dir="ltr">
+    <label data-ui="fProblem"></label><input type="text" id="problem">
+    <div class="row" id="scriptBtns" style="margin-top:1rem"></div>
+    <textarea id="scriptOut" readonly></textarea>
+    <div class="row">
+      <button id="generateBtn" data-ui="generate"></button>
+      <button id="copyScriptBtn" class="secondary" data-ui="copy"></button>
+      <span id="copyMsg"></span>
+    </div>
+    <h3 data-ui="rulesTitle"></h3>
+    <ul id="rulesList"></ul>
+  </section>
+
+  <section>
+    <h2 data-ui="feedbackTitle"></h2>
+    <p class="muted" data-ui="feedbackSub"></p>
+    <label data-ui="fbName"></label><input type="text" id="fbName">
+    <label data-ui="fbTried"></label><textarea id="fbTried"></textarea>
+    <label data-ui="fbWorked"></label><textarea id="fbWorked"></textarea>
+    <label data-ui="fbConfused"></label><textarea id="fbConfused"></textarea>
+    <label data-ui="fbWish"></label><textarea id="fbWish"></textarea>
+    <label data-ui="fbRating"></label>
+    <select id="fbRating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
+    <label><input type="checkbox" id="fbQuote"> <span data-ui="fbQuote"></span></label>
+    <div class="row">
+      <button id="makeCardBtn" data-ui="makeCard"></button>
+      <button id="downloadCardBtn" class="secondary" data-ui="downloadCard"></button>
+      <button id="copyFeedbackBtn" class="ghost" data-ui="copyFeedback"></button>
+      <button id="downloadFeedbackBtn" class="ghost" data-ui="downloadFeedback"></button>
+      <label class="ghost" style="border:1.5px solid var(--accent);border-radius:.7rem;padding:.5rem 1rem;cursor:pointer;color:var(--accent)">
+        <span data-ui="importFeedback"></span>
+        <input type="file" id="feedbackFile" accept=".json,application/json" hidden>
+      </label>
+    </div>
+    <canvas id="feedbackCanvas" width="1000" height="1250"></canvas>
+    <h3 data-ui="issueTitle"></h3>
+    <textarea id="issueOut" readonly></textarea>
+    <div class="row">
+      <button id="makeIssueBtn" data-ui="makeIssue"></button>
+      <button id="copyIssueBtn" class="secondary" data-ui="copyIssue"></button>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-ui="quizTitle"></h2>
+    <div id="quizList"></div>
+  </section>
+
+  <section>
+    <h2 data-ui="packTitle"></h2>
+    <p class="muted" data-ui="packSub"></p>
+    <div class="row">
+      <button id="dlFa" class="ghost" data-ui="downloadFa"></button>
+      <button id="dlEn" class="ghost" data-ui="downloadEn"></button>
+      <button id="dlTemplate" class="ghost" data-ui="downloadTemplate"></button>
+      <button id="exportPackBtn" class="ghost" data-ui="exportPack"></button>
+      <label class="ghost" style="border:1.5px solid var(--accent);border-radius:.7rem;padding:.5rem 1rem;cursor:pointer;color:var(--accent)">
+        <span data-ui="importPack"></span>
+        <input type="file" id="packFile" accept=".json,application/json" hidden>
+      </label>
+    </div>
+    <p id="packMsg"></p>
+    <ul class="safety" id="safetyList"></ul>
+  </section>
+</main>
+<footer data-ui="footer"></footer>
+
+<script src="locales/packs.js"></script>
+<script src="locales/pack-tools.js"></script>
+<script>
+(function () {
+  'use strict';
+  var tools = window.TINA_PACK_TOOLS;
+  var packs = window.TINA_PACKS;
+  var current = packs.fa;
+  var planDone = {};
+  var selectedScript = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return tools.escapeHtml(s == null ? '' : s); }
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+  }
+  function copyText(text, msgEl) {
+    function done() { if (msgEl) { msgEl.textContent = current.ui.copied; setTimeout(function(){ msgEl.textContent=''; }, 2000); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else done();
+  }
+
+  function renderPlan() {
+    var html = '';
+    current.plan.forEach(function (d, i) {
+      var done = !!planDone[d.id];
+      html += '<div class="day' + (done ? ' done' : '') + '"><div class="icon">' + esc(d.icon) + '</div><div style="flex:1">' +
+        '<b>' + esc(current.ui.day) + ' ' + (i + 1) + ' — ' + esc(d.title) + '</b><div>' + esc(d.task) + '</div></div>' +
+        '<label><input type="checkbox" data-day="' + esc(d.id) + '"' + (done ? ' checked' : '') + '> ' + esc(current.ui.done) + '</label></div>';
+    });
+    $('planList').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-day]'), function (cb) {
+      cb.addEventListener('change', function () { planDone[cb.getAttribute('data-day')] = cb.checked; renderPlan(); });
+    });
+    var n = current.plan.filter(function (d) { return planDone[d.id]; }).length;
+    $('progressText').textContent = n + '/' + current.plan.length;
+    $('progressBar').style.width = (current.plan.length ? (n * 100 / current.plan.length) : 0) + '%';
+  }
+
+  function fillScript() {
+    var s = current.scripts[selectedScript];
+    if (!s) return;
+    var vals = {
+      yourName: $('yourName').value.trim() || '…',
+      project: $('project').value.trim() || '…',
+      link: $('link').value.trim() || '…',
+      problem: $('problem').value.trim() || '…'
+    };
+    $('scriptOut').value = s.body.replace(/\{(\w+)\}/g, function (m, k) { return vals[k] || m; });
+  }
+  function renderScripts() {
+    var html = '';
+    current.scripts.forEach(function (s, i) {
+      html += '<button class="ghost' + (i === selectedScript ? ' active' : '') + '" data-script="' + i + '">' + esc(s.title) + '</button>';
+    });
+    $('scriptBtns').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-script]'), function (b) {
+      b.addEventListener('click', function () { selectedScript = +b.getAttribute('data-script'); renderScripts(); fillScript(); });
+    });
+    $('rulesList').innerHTML = current.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('');
+    fillScript();
+  }
+
+  function feedbackData() {
+    return {
+      name: $('fbName').value.trim(), tried: $('fbTried').value.trim(),
+      worked: $('fbWorked').value.trim(), confused: $('fbConfused').value.trim(),
+      wish: $('fbWish').value.trim(), rating: +$('fbRating').value,
+      quotePermission: $('fbQuote').checked,
+      planDone: Object.keys(planDone).filter(function (k) { return planDone[k]; })
+    };
+  }
+  function feedbackText() {
+    var d = feedbackData(), u = current.ui;
+    return u.feedbackHead + ' — ' + (d.name || u.unknownName) + '\n' +
+      u.ratingWord + ': ' + d.rating + '/5\n' +
+      u.triedWord + ': ' + d.tried + '\n' + u.workedWord + ': ' + d.worked + '\n' +
+      u.confusedWord + ': ' + d.confused + '\n' + u.wishWord + ': ' + d.wish + '\n' +
+      (d.quotePermission ? u.quoteYes : u.quoteNo);
+  }
+  function issueText() {
+    var d = feedbackData(), u = current.ui;
+    var project = $('project').value.trim() || '…';
+    return 'Title: First-human feedback — ' + project + '\n\n' +
+      '## ' + u.triedWord + '\n' + d.tried + '\n\n## ' + u.workedWord + '\n' + d.worked +
+      '\n\n## ' + u.confusedWord + '\n' + d.confused + '\n\n## ' + u.wishWord + '\n' + d.wish +
+      '\n\n' + u.ratingWord + ': ' + d.rating + '/5\n' + (d.quotePermission ? u.quoteYes : u.quoteNo);
+  }
+  function wrap(ctx, text, x, y, maxW, lh) {
+    var words = String(text || '').split(/\s+/), line = '';
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (ctx.measureText(test).width > maxW && line) { ctx.fillText(line, x, y); y += lh; line = w; }
+      else line = test;
+    });
+    if (line) { ctx.fillText(line, x, y); y += lh; }
+    return y;
+  }
+  function drawCard() {
+    var d = feedbackData(), u = current.ui, c = $('feedbackCanvas'), ctx = c.getContext('2d');
+    var rtl = current.meta.dir === 'rtl';
+    ctx.fillStyle = '#fff8f0'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#e2703a'; ctx.fillRect(0, 0, c.width, 190);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 58px system-ui, Tahoma, sans-serif';
+    ctx.textAlign = rtl ? 'right' : 'left';
+    var x = rtl ? c.width - 60 : 60;
+    ctx.fillText('🧑‍🤝‍🧑 ' + u.feedbackHead, x, 115);
+    ctx.fillStyle = '#2b2118'; ctx.font = 'bold 46px system-ui, Tahoma, sans-serif';
+    var y = 290;
+    y = wrap(ctx, d.name || u.unknownName, x, y, c.width - 120, 60);
+    ctx.font = '52px system-ui, sans-serif'; ctx.fillStyle = '#e2703a';
+    ctx.fillText('★'.repeat(d.rating) + '☆'.repeat(5 - d.rating), x, y + 20); y += 110;
+    ctx.fillStyle = '#2b2118'; ctx.font = '38px system-ui, Tahoma, sans-serif';
+    [[u.triedWord, d.tried], [u.workedWord, d.worked], [u.confusedWord, d.confused], [u.wishWord, d.wish]].forEach(function (pair) {
+      if (!pair[1]) return;
+      ctx.font = 'bold 38px system-ui, Tahoma, sans-serif';
+      y = wrap(ctx, pair[0] + ':', x, y, c.width - 120, 52);
+      ctx.font = '38px system-ui, Tahoma, sans-serif';
+      y = wrap(ctx, pair[1], x, y, c.width - 120, 52) + 26;
+    });
+    ctx.fillStyle = '#7a6a5c'; ctx.font = '32px system-ui, Tahoma, sans-serif';
+    ctx.fillText(u.footer, x, c.height - 60);
+    c.style.display = 'block';
+  }
+
+  function renderQuiz() {
+    $('quizList').innerHTML = current.quiz.map(function (q, qi) {
+      return '<div class="quiz-q"><b>' + esc(q.q) + '</b>' + q.options.map(function (o, oi) {
+        return '<button data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>';
+      }).join('') + '<p class="muted" id="why' + qi + '"></p></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-q]'), function (b) {
+      b.addEventListener('click', function () {
+        var q = current.quiz[+b.getAttribute('data-q')];
+        var ok = +b.getAttribute('data-o') === q.correct;
+        b.className = ok ? 'right' : 'wrong';
+        $('why' + b.getAttribute('data-q')).textContent = (ok ? '✅ ' : '❌ ') + q.why;
+      });
+    });
+  }
+
+  function applyPack(pack) {
+    current = pack;
+    document.documentElement.lang = pack.meta.code;
+    document.documentElement.dir = pack.meta.dir;
+    document.title = pack.ui.title;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ui]'), function (el) {
+      var k = el.getAttribute('data-ui');
+      if (pack.ui[k]) el.textContent = pack.ui[k];
+    });
+    $('yourName').placeholder = pack.ui.phYourName;
+    $('project').placeholder = pack.ui.phProject;
+    $('link').placeholder = pack.ui.phLink;
+    $('problem').placeholder = pack.ui.phProblem;
+    $('safetyList').innerHTML = Object.keys(pack.safety).map(function (k) {
+      return '<li>' + esc(pack.safety[k]) + '</li>';
+    }).join('');
+    renderPlan(); renderScripts(); renderQuiz();
+  }
+
+  $('langFa').addEventListener('click', function () { applyPack(packs.fa); });
+  $('langEn').addEventListener('click', function () { applyPack(packs.en); });
+  ['yourName', 'project', 'link', 'problem'].forEach(function (id) {
+    $(id).addEventListener('input', fillScript);
+  });
+  $('generateBtn').addEventListener('click', fillScript);
+  $('copyScriptBtn').addEventListener('click', function () { copyText($('scriptOut').value, $('copyMsg')); });
+  $('makeCardBtn').addEventListener('click', drawCard);
+  $('downloadCardBtn').addEventListener('click', function () {
+    drawCard();
+    var a = document.createElement('a');
+    a.href = $('feedbackCanvas').toDataURL('image/png');
+    a.download = 'first-human-feedback.png'; a.click();
+  });
+  $('copyFeedbackBtn').addEventListener('click', function () { copyText(feedbackText(), $('copyMsg')); });
+  $('downloadFeedbackBtn').addEventListener('click', function () {
+    download('my-feedback.json', JSON.stringify(feedbackData(), null, 2));
+  });
+  $('feedbackFile').addEventListener('change', function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    f.text().then(function (t) {
+      try {
+        var d = JSON.parse(t);
+        $('fbName').value = d.name || ''; $('fbTried').value = d.tried || '';
+        $('fbWorked').value = d.worked || ''; $('fbConfused').value = d.confused || '';
+        $('fbWish').value = d.wish || ''; $('fbRating').value = String(d.rating || 5);
+        $('fbQuote').checked = !!d.quotePermission;
+        planDone = {}; (d.planDone || []).forEach(function (id) { planDone[id] = true; });
+        renderPlan(); drawCard();
+      } catch (e) { $('packMsg').textContent = current.ui.packBad + e.message; }
+    });
+  });
+  $('makeIssueBtn').addEventListener('click', function () { $('issueOut').value = issueText(); });
+  $('copyIssueBtn').addEventListener('click', function () {
+    if (!$('issueOut').value) $('issueOut').value = issueText();
+    copyText($('issueOut').value, $('copyMsg'));
+  });
+  $('dlFa').addEventListener('click', function () { download('fa.json', JSON.stringify(packs.fa, null, 2)); });
+  $('dlEn').addEventListener('click', function () { download('en.json', JSON.stringify(packs.en, null, 2)); });
+  $('dlTemplate').addEventListener('click', function () {
+    download('template.json', JSON.stringify(tools.blankTemplate(packs.en), null, 2));
+  });
+  $('exportPackBtn').addEventListener('click', function () {
+    download((current.meta.code || 'pack') + '.json', JSON.stringify(current, null, 2));
+  });
+  $('packFile').addEventListener('change', function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    f.text().then(function (t) {
+      try {
+        var input = JSON.parse(t);
+        var res = tools.validatePack(input, packs.en);
+        if (!res.ok) { $('packMsg').textContent = current.ui.packBad + res.errors.join('; '); return; }
+        applyPack(tools.mergePack(input, packs.en));
+        $('packMsg').textContent = current.ui.packOk;
+      } catch (e) { $('packMsg').textContent = current.ui.packBad + e.message; }
+    });
+  });
+
+  applyPack(packs.fa);
+})();
+</script>
+</body>
+</html>
